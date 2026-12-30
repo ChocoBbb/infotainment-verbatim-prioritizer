@@ -1,0 +1,97 @@
+domain: infotainment_qrd_7g
+cutoff_day: 1
+ambiguity_threshold: 0.55
+
+features:
+  - Android Auto
+  - CarPlay
+  - Driver Notification
+  - Phone Calling
+  - Phone Projection
+
+categories:
+  Connectivity:
+    severity_weight: 1.4
+    subcategories:
+      - Unexpected Disconnection
+      - Bluetooth Pairing Failure
+      - Cable Recognition Issue
+      - Slow Reconnection
+  UI_and_Projection:
+    severity_weight: 1.3
+    subcategories:
+      - Black Screen
+      - Touch Latency
+      - Aspect Ratio Freeze
+      - Navigation Lag
+  Audio_and_Calls:
+    severity_weight: 1.25
+    subcategories:
+      - Echo or Distortion
+      - Microphone Not Detected
+      - Call Drop
+      - Volume Sync Issue
+  Notifications:
+    severity_weight: 1.0
+    subcategories:
+      - Missing Alert
+      - Delayed Pop-up
+      - Repeated Warning
+      - Wrong Language Message
+
+sentiment_multipliers:
+  high_frustration: 1.5
+  medium_frustration: 1.15
+  low_frustration: 0.85
+
+test_case_catalog:
+  - tc_id: TC-AA-001
+    feature: Android Auto
+    category: Connectivity
+    subcategory: Unexpected Disconnection
+    exec_time_min: 18
+  - tc_id: TC-AA-002
+    feature: Android Auto
+    category: UI_and_Projection
+    subcategory: Black Screen
+    exec_time_min: 22
+  - tc_id: TC-CP-001
+    feature: CarPlay
+    category: Connectivity
+    subcategory: Cable Recognition Issue
+    exec_time_min: 15
+  - tc_id: TC-CP-002
+    feature: CarPlay
+    category: Audio_and_Calls
+    subcategory: Volume Sync Issue
+    exec_time_min: 14
+  - tc_id: TC-DN-001
+    feature: Driver Notification
+    category: Notifications
+    subcategory: Missing Alert
+    exec_time_min: 12
+  - tc_id: TC-DN-002
+    feature: Driver Notification
+    category: Notifications
+    subcategory: Delayed Pop-up
+    exec_time_min: 10
+  - tc_id: TC-PC-001
+    feature: Phone Calling
+    category: Audio_and_Calls
+    subcategory: Call Drop
+    exec_time_min: 16
+  - tc_id: TC-PC-002
+    feature: Phone Calling
+    category: Audio_and_Calls
+    subcategory: Echo or Distortion
+    exec_time_min: 20
+  - tc_id: TC-PP-001
+    feature: Phone Projection
+    category: UI_and_Projection
+    subcategory: Touch Latency
+    exec_time_min: 15
+  - tc_id: TC-PP-002
+    feature: Phone Projection
+    category: Connectivity
+    subcategory: Slow Reconnection
+    exec_time_min: 17
